@@ -113,6 +113,7 @@ int main()
         if (DEBUG) {
             printf("Humidity = %.1f%%, Temperature = %.1fC\n",
                 reading.humidity, reading.temp_celsius);
+                printf("Relay is %s\n", state_relay ? "ON" : "OFF");
         }
 
         // Display the readings on the Max7219 display. The humidity is multiplied by 100000 and the temperature by 10 to convert them into integers for display purposes.
