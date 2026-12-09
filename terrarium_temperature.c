@@ -231,9 +231,12 @@ static void write_register(uint8_t reg, uint8_t data) {
 void display_num(int32_t num)
 {
     int digit = 7;
-    while (num && digit >= 0) {
+    while (digit >= 0) {
         if (digit == 6 || digit == 2) {
             write_register(CMD_DIGIT0 + digit, 128 + (num % 10)); // Display a dot
+        } 
+        else if ((digit == 0 && num == 0) || digit == 4) {
+            write_register(CMD_DIGIT0 + digit, 15); // Display nothing if zero on left
         }
         else {
             write_register(CMD_DIGIT0 + digit, num % 10);
