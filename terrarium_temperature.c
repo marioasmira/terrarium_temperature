@@ -119,14 +119,14 @@ int main()
             gpio_put(RELAY_PIN, 1);
             gpio_put(RELAY_LED, 1);
             state_relay = true;
-        } else if (reading.temp_celsius > TEMP_RANGE_HIGH) {
+        } else if (reading.temp_celsius >= TEMP_RANGE_HIGH) {
             gpio_put(RELAY_PIN, 0);
             gpio_put(RELAY_LED, 0);
             state_relay = false;
         }
 
         // Control the LEDs based on the temperature and humidity readings. If the temperature is outside the range defined by TEMP_SIGNAL_LOW and TEMP_SIGNAL_HIGH, the TEMP_LED is turned on. If the humidity is below HUM_SIGNAL_LOW, the HUM_LED is turned on.
-        if (reading.temp_celsius < TEMP_SIGNAL_LOW || reading.temp_celsius > TEMP_SIGNAL_HIGH) {
+        if (reading.temp_celsius < TEMP_SIGNAL_LOW || reading.temp_celsius >= TEMP_SIGNAL_HIGH) {
             gpio_put(TEMP_LED, 1);
         } else {
             gpio_put(TEMP_LED, 0);
