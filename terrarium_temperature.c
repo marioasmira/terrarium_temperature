@@ -103,6 +103,8 @@ int main()
     // important because we want to adjust the sleep duration based on whether
     // the relay is active or not.
     bool state_relay = false;
+    // For the relay to start OFF, we set the relay pin to HIGH
+    gpio_put(RELAY_PIN, 1);
 
     // Main loop to continuously read from the DHT sensor and control the relay and LEDs
     while (true) {
@@ -121,11 +123,11 @@ int main()
 
         // Control the relay based on the temperature readings. If the temperature is below TEMP_RANGE_LOW, the relay is activated. If it's above TEMP_RANGE_HIGH, the relay is deactivated.
         if (reading.temp_celsius < TEMP_RANGE_LOW) {
-            gpio_put(RELAY_PIN, 1);
+            gpio_put(RELAY_PIN, 0);
             gpio_put(RELAY_LED, 1);
             state_relay = true;
         } else if (reading.temp_celsius >= TEMP_RANGE_HIGH) {
-            gpio_put(RELAY_PIN, 0);
+            gpio_put(RELAY_PIN, 1);
             gpio_put(RELAY_LED, 0);
             state_relay = false;
         }
