@@ -31,6 +31,10 @@ const float TEMP_RANGE_LOW = 18.0;
 const float TEMP_RANGE_HIGH = 24.0;
 const float HUM_SIGNAL_LOW = 80.0;
 
+// Sleep durations for relay states
+const uint32_t SLEEP_DURATION_RELAY_ACTIVE = 5000; // 5 seconds
+const uint32_t SLEEP_DURATION_RELAY_INACTIVE = 30000; // 30 seconds
+
 // Function to read from the DHT sensor
 void read_from_dht(dht_reading *result);
 
@@ -139,9 +143,9 @@ int main()
 
         // Adjust the sleep duration based on the relay state. If the relay is active, the program sleeps for 5 seconds; otherwise, it sleeps for 10 seconds. This allows for more frequent readings when the relay is active.
         if (state_relay) {
-            sleep_ms(5000);
+            sleep_ms(SLEEP_DURATION_RELAY_ACTIVE);
         } else {
-            sleep_ms(10000);
+            sleep_ms(SLEEP_DURATION_RELAY_INACTIVE);
         }
     }
 }
